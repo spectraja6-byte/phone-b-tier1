@@ -1,0 +1,22 @@
+{
+  "name": "phone-b-tier1",
+  "version": "0.1.0",
+  "description": "Phone B Tier 1: read-only deployment-status connector for Claude (built from specification v0.7.14; implementation not deployed)",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "start": "node dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
