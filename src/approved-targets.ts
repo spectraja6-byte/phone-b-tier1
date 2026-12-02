@@ -3,13 +3,12 @@
 // OWNER APPROVAL RECORD (RC-07, AC-18)
 //   Repository owner, repository name and branch: recorded in the specification as supplied by
 //   the owner on 2026-11-29 (O-19; Q-19(b); A-26): spectraja6-byte / phone-b-tier1 / main.
-//   The owner's verbatim approval message is NOT reproduced here: the builder does not hold the
-//   verbatim text. The owner must quote it in the build handover; a missing quote fails RC-07.
-//
-//   Phone A hostname: supplied by the owner (O-19) but deliberately NOT written here, because this
-//   repository is Public and the specification withholds it (A-25). It stays a placeholder, so the
-//   startup self-check refuses to start. The owner sets it locally before any deployment, which is a
-//   separate act (IA-2) and is not done by this build.
+//   Owner approval of the Phone A host, verbatim, received 2 Dec 2026 08:19 (UTC+02:00):
+//     "I approve Phone A host github-mcp-7ppt.onrender.com for Phone B Tier 1."
+//   The owner chose to publish the hostname in this Public repository. It is a public onrender.com
+//   address, not a secret.
+//   The owner's verbatim approval message for the repository owner, name and branch is NOT reproduced
+//   here: the builder does not hold the verbatim text.
 
 export const PLACEHOLDER = "__OWNER_APPROVAL_REQUIRED__";
 
@@ -21,7 +20,7 @@ export interface Targets {
 }
 
 export const APPROVED_TARGETS: Targets = Object.freeze({
-  PHONE_A_HOST: PLACEHOLDER,
+  PHONE_A_HOST: "github-mcp-7ppt.onrender.com",
   APPROVED_REPO_OWNER: "spectraja6-byte",
   APPROVED_REPO_NAME: "phone-b-tier1",
   APPROVED_BRANCH: "main",

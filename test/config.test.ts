@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkTargets, PLACEHOLDER, APPROVED_TARGETS, type Targets } from "../src/approved-targets.js";
+import { checkTargets, APPROVED_TARGETS, type Targets } from "../src/approved-targets.js";
 import { ConfigError, loadConfig } from "../src/config.js";
 import { buildHealthUrl, buildRepositoryUrl } from "../src/destinations.js";
 
@@ -44,10 +44,9 @@ const withHost = (h: string): Targets => ({ ...good, PHONE_A_HOST: h });
 
 describe("approved targets self-check (§5.1, §5.2; T-03, RC-01, RC-03)", () => {
   it("a good set passes", () => expect(checkTargets(good)).toEqual([]));
-  it("RC-01 the shipped constants refuse to start while the host is a placeholder (no value printed)", () => {
-    const p = checkTargets(APPROVED_TARGETS);
-    expect(p).toEqual(["host_placeholder"]);
-    expect(APPROVED_TARGETS.PHONE_A_HOST).toBe(PLACEHOLDER);
+  it("RC-01 the shipped constants pass the self-check with the owner-approved host", () => {
+    expect(checkTargets(APPROVED_TARGETS)).toEqual([]);
+    expect(APPROVED_TARGETS.PHONE_A_HOST).toBe("github-mcp-7ppt.onrender.com");
     expect(Object.isFrozen(APPROVED_TARGETS)).toBe(true);
   });
   it("T-03 near-miss hostnames are rejected", () => {
